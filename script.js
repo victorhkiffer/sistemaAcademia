@@ -22,7 +22,7 @@ while (start) {
 }
 
 
-function dadosCliente(codigoBusca, planos, precos, dias, codigos) {
+function dadosCliente(pos, planos, precos, dias, codigos) {
     console.log("===== Dados do Cliente =====");
     console.log(`Código: ${codigos[pos]}`);
     console.log(`Tipo de plano: ${planos[pos]}`);
@@ -30,16 +30,6 @@ function dadosCliente(codigoBusca, planos, precos, dias, codigos) {
     console.log(`Dias por semana: ${dias[pos]}`);
 
 }
-
-
-// function dadosCliente(pos, planos, precos, dias, codigos) {
-//     console.log("===== Dados do Cliente =====");
-//     console.log(`Código: ${codigos[pos]}`);
-//     console.log(`Tipo de plano: ${planos[pos]}`);
-//     console.log(`Preço: ${precos[pos]}R$`);
-//     console.log(`Dias por semana: ${dias[pos]}`);
-
-// }
 
 const posicao = prompt("Digite a posição do cliente que deseja ver:");
 dadosCliente(posicao, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
