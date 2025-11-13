@@ -46,7 +46,7 @@ function dadosCodCliente(codigoBusca, planos, precos, dias, codigos) {
 }
 
 const idCodigo = prompt("Digite o Código do cliente de 1-5: ")
-dadosCodCliente(codigoBusca, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
+dadosCodCliente(idCodigo, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
 
 // const posicao = prompt("Digite a posição do cliente que deseja ver:");
 // dadosCliente(posicao, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
