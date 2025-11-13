@@ -31,8 +31,25 @@ function dadosCliente(pos, planos, precos, dias, codigos) {
 
 }
 
-const posicao = prompt("Digite a posição do cliente que deseja ver:");
-dadosCliente(posicao, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
+
+function dadosCodCliente(codigoBusca, planos, precos, dias, codigos) {
+    codigos.forEach((codigo,index) => {
+        if (codigo === codigoBusca) {
+            console.log("===== Dados do Cliente =====");
+            console.log(`Código: ${codigos[index]}`);
+            console.log(`Tipo de plano: ${planos[index]}`);
+            console.log(`Preço: ${precos[index]}R$`);
+            console.log(`Dias por semana: ${dias[index]}`);
+
+        }
+    });
+}
+
+const idCodigo = prompt("Digite o Código do cliente de 1-5: ")
+dadosCodCliente(codigoBusca, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
+
+// const posicao = prompt("Digite a posição do cliente que deseja ver:");
+// dadosCliente(posicao, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
 
 
 
