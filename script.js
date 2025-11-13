@@ -34,6 +34,9 @@ function dadosCliente(pos, planos, precos, dias, codigos) {
 const posicao = prompt("Digite a posição do cliente que deseja ver:");
 dadosCliente(posicao, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
 
+
+
+
 // console.log(
 //     vetorPlanos,
 //     vetorCodigo,
