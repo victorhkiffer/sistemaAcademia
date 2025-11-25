@@ -24,19 +24,19 @@ while (start) {
 
 
 // 2. função pra exibir os dados de um cliente
-function dadosCliente(pos, planos, precos, dias, codigos) {
+function dadosCliente(pos) {
     console.log("===== Dados do Cliente =====");
-    console.log(`Código: ${codigos[pos]}`);
-    console.log(`Tipo de plano: ${planos[pos]}`);
-    console.log(`Preço: ${precos[pos]}R$`);
-    console.log(`Dias por semana: ${dias[pos]}`);
-
+    console.log(`Código: ${vetorCodigo[pos]}`);
+    console.log(`Tipo de plano: ${vetorPlanos[pos]}`);
+    console.log(`Preço: ${vetorPrecos[pos]}R$`);
+    console.log(`Dias por semana: ${vetorQtdDias[pos]}`);
 }
 
+
 // 3. FUNÇÃO PARA BUSCAR CLIENTE POR CÓDIGO
-function buscarClienteCodigo(codigoBusca, codigos) {
-    for (let i = 0; i < codigos.length; i++){
-        if (codigos[i] === codigoBusca) {
+function buscarClienteCodigo(codigo) {
+    for (let i = 0; i < vetorCodigo.length; i++){
+        if (vetorCodigo[i] === codigo) {
             return i; //Retorna a posição
         }
     }
@@ -45,12 +45,12 @@ function buscarClienteCodigo(codigoBusca, codigos) {
 
 const idCodigo = Number(prompt("Digite o código do cliente que deseja buscar (1 a 5):"));
 
-const posEncontrada = buscarClienteCodigo(idCodigo, vetorCodigo);
+const posEncontrada = buscarClienteCodigo(idCodigo);
 
 if (posEncontrada === -1) {
     alert(`Cliente não encontrado`);
 }else{
-    dadosCliente(posEncontrada, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
+    dadosCliente(posEncontrada);
 }
 
 
