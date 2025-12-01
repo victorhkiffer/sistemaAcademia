@@ -12,7 +12,7 @@ while (start) {
   if(preco === -1) break; //encerra a entrada
   vetorPrecos.push(preco);
 
-  const qtdDias = prompt("Qual a quantidade de dias da semana do treino ? ");
+  const qtdDias = Number(prompt("Qual a quantidade de dias da semana do treino ? "));
   vetorQtdDias.push(qtdDias);
 
   const codigo = Number(prompt("Qual o o codigo do cliente(1-5) ? "));
@@ -43,6 +43,27 @@ function buscarClienteCodigo(codigo) {
     return -1 //caso não encontrado
 }
 
+
+//4. Função para encontrar quem treina mais dias
+function treinaMaisDias() {
+    if (vetorQtdDias.length === 0) {
+        return -1
+    }
+
+    let maxDias = vetorQtdDias[0];
+    let posCliente = 0
+
+    vetorQtdDias.forEach((element,index)=>{
+        if (element > maxDias) {
+            maxDias = element;
+            posCliente = index;
+        }
+    });
+    return posCliente;
+
+}
+
+//buscar pelo código
 const idCodigo = Number(prompt("Digite o código do cliente que deseja buscar (1 a 5):"));
 
 const posEncontrada = buscarClienteCodigo(idCodigo);
@@ -54,37 +75,13 @@ if (posEncontrada === -1) {
 }
 
 
+//exibindo quem treina mais dias
 
+const posTreinaMDias = treinaMaisDias();
 
-// function dadosCodCliente(codigoBusca, planos, precos, dias, codigos) {
-//     codigos.forEach((codigo,index) => {
-//         if (codigo === codigoBusca) {
-//             console.log("===== Dados do Cliente =====");
-//             console.log(`Código: ${codigos[index]}`);
-//             console.log(`Tipo de plano: ${planos[index]}`);
-//             console.log(`Preço: ${precos[index]}R$`);
-//             console.log(`Dias por semana: ${dias[index]}`);
-
-//         }
-//     });
-// }
-
-// const idCodigo = prompt("Digite o Código do cliente de 1-5: ")
-// dadosCodCliente(idCodigo, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
-
-
-
-
-
-// const posicao = prompt("Digite a posição do cliente que deseja ver:");
-// dadosCliente(posicao, vetorPlanos, vetorPrecos, vetorQtdDias, vetorCodigo);
-
-
-
-
-// console.log(
-//     vetorPlanos,
-//     vetorCodigo,
-//     vetorPrecos,
-//     vetorQtdDias
-// )
+if (posTreinaMDias === -1) {
+    console.log(`Cliente Não Encontrado`);
+}else{
+    console.log(`=== Cliente que treinou mais foi:`);
+    dadosCliente(posTreinaMDias);
+}
