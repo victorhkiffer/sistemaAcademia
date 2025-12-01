@@ -86,6 +86,17 @@ const mostrarVetor = ()=>{
 }
 
 
+//6.Função para calcular o treino médio Criar e chamar uma função que retorne a média da quantidade de dias de treino.
+
+const treinoMedio = ()=>{
+    const somaTotal = vetorQtdDias.reduce((acumulador,atual)=>{
+        const total = acumulador + atual;
+        return total;
+    },0);
+    const media = somaTotal / vetorQtdDias.length;
+    return media
+}
+
 
 //buscar pelo código
 const idCodigo = Number(prompt("Digite o código do cliente que deseja buscar (1 a 5):"));
@@ -112,3 +123,6 @@ if (posTreinaMDias === -1) {
 
 //exibindo vetor específico
 mostrarVetor();
+
+//exibindo o treino médio
+console.log(`O treino médio dos clientes é de ${treinoMedio()}`);
