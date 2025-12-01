@@ -63,6 +63,30 @@ function treinaMaisDias() {
 
 }
 
+//5. Função para mostrar um vetor
+const mostrarVetor = ()=>{
+    const selecionarVetor = prompt(`Selecione um Vetor Que vc deseja Acessar(planos, precos, dias, codigo):`).toLocaleLowerCase();
+    
+    switch (selecionarVetor){
+        case "planos":
+            console.log(vetorPlanos);
+            break;
+        case "precos":
+            console.log(vetorPrecos);
+            break;
+        case "dias":
+            console.log(vetorQtdDias);
+            break;
+        case "codigo":
+            console.log(vetorCodigo);
+            break;
+        default:
+            console.log("Vetor Inválido Meu Amigo!");
+    }
+}
+
+
+
 //buscar pelo código
 const idCodigo = Number(prompt("Digite o código do cliente que deseja buscar (1 a 5):"));
 
@@ -85,3 +109,6 @@ if (posTreinaMDias === -1) {
     console.log(`=== Cliente que treinou mais foi:`);
     dadosCliente(posTreinaMDias);
 }
+
+//exibindo vetor específico
+mostrarVetor();
